@@ -1,8 +1,8 @@
 import express from 'express';
 import { sessionMiddleware } from './auth/session.js';
 import { authRouter } from './auth/routes.js';
-import { requireOrganizer } from './auth/guards.js';
-import { page, esc } from './web/layout.js';
+import { organizerEventsRouter } from './events/routes.js';
+import { page } from './web/layout.js';
 
 export function createApp() {
   const app = express();
@@ -14,13 +14,10 @@ export function createApp() {
   app.use(sessionMiddleware);
 
   app.use(authRouter);
+  app.use(organizerEventsRouter);
 
   app.get('/', (req, res) => {
     res.send(page({ title: 'Catraca', user: req.user, body: '<h1>Catraca</h1><p>Ingressos para eventos pequenos.</p>' }));
-  });
-
-  app.get('/organizer', requireOrganizer, (req, res) => {
-    res.send(page({ title: 'Área do organizador', user: req.user, body: `<h1>Área do organizador</h1><p>Olá, ${esc(req.user.name)}.</p>` }));
   });
 
   app.use((req, res) => {
