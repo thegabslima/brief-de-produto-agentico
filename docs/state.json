@@ -1,11 +1,11 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-01T18:20:00-03:00",
+  "updatedAt": "2026-12-01T19:01:30-03:00",
   "prd": "docs/prd.md",
   "features": [
-    { "id": "F01", "name": "Fundação, harness e contas", "wave": 1, "status": "in_progress", "branch": "main", "latestEvaluation": null },
-    { "id": "F02", "name": "Eventos do organizador e inventário", "wave": 2, "status": "pending", "branch": null, "latestEvaluation": null },
-    { "id": "F03", "name": "Motor de vendas e gateway simulado", "wave": 3, "status": "pending", "branch": null, "latestEvaluation": null },
+    { "id": "F01", "name": "Fundação, harness e contas", "wave": 1, "status": "completed", "branch": "main", "latestEvaluation": "docs/features/F01-fundacao/evaluations/eval-01.md" },
+    { "id": "F02", "name": "Eventos do organizador e inventário", "wave": 2, "status": "in_review", "branch": "feat/F02-eventos", "latestEvaluation": null },
+    { "id": "F03", "name": "Motor de vendas e gateway simulado", "wave": 3, "status": "in_progress", "branch": "feat/F03-vendas", "latestEvaluation": null },
     { "id": "F04", "name": "Vitrine e Meus ingressos", "wave": 4, "status": "pending", "branch": null, "latestEvaluation": null },
     { "id": "F05", "name": "API de parceiros", "wave": 4, "status": "pending", "branch": null, "latestEvaluation": null },
     { "id": "F06", "name": "Check-in", "wave": 4, "status": "pending", "branch": null, "latestEvaluation": null },
