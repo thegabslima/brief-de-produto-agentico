@@ -1,0 +1,14 @@
+CREATE TABLE users (
+  id          bigserial PRIMARY KEY,
+  name        text NOT NULL,
+  email       text NOT NULL UNIQUE,
+  password_hash text NOT NULL,
+  role        text NOT NULL CHECK (role IN ('organizer', 'participant')),
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE sessions (
+  id          text PRIMARY KEY,
+  user_id     bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);

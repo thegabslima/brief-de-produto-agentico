@@ -1,0 +1,30 @@
+# Ambiente isolado para os gates: banco em memória (tmpfs), sem portas no host.
+# O nome do projeto é definido por scripts/gates.sh (derivado da pasta), o que
+# permite rodar gates em worktrees paralelas sem conflito.
+services:
+  db-test:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    command: ["postgres", "-c", "max_connections=300", "-c", "fsync=off"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  tests:
+    build: .
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db-test:5432/catraca_test
+      PARTNER_API_KEY: test-partner-key
+      GATEWAY_DELAY_SCALE: "0.01"
+      NODE_ENV: test
+    depends_on:
+      db-test:
+        condition: service_healthy
+    command: ["sh", "-c", "node scripts/check-syntax.js && node --test --test-concurrency=1 test/*.test.js"]

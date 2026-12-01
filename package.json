@@ -1,0 +1,21 @@
+{
+  "name": "catraca",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catraca — ingressos para eventos pequenos (MVP construído em modo agente)",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "check": "node scripts/check-syntax.js",
+    "up": "sh scripts/up.sh",
+    "down": "sh scripts/down.sh",
+    "gates": "sh scripts/gates.sh"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
