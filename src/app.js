@@ -1,5 +1,6 @@
 import express from 'express';
 import './gateway/worker.js';
+import './dashboard/section.js';
 import { sessionMiddleware } from './auth/session.js';
 import { authRouter } from './auth/routes.js';
 import { organizerEventsRouter } from './events/routes.js';
