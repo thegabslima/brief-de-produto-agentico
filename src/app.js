@@ -4,6 +4,7 @@ import { sessionMiddleware } from './auth/session.js';
 import { authRouter } from './auth/routes.js';
 import { organizerEventsRouter } from './events/routes.js';
 import { partnerRouter } from './partner/routes.js';
+import { storefrontRouter } from './storefront/routes.js';
 import { page } from './web/layout.js';
 
 export function createApp() {
@@ -19,10 +20,7 @@ export function createApp() {
 
   app.use(authRouter);
   app.use(organizerEventsRouter);
-
-  app.get('/', (req, res) => {
-    res.send(page({ title: 'Catraca', user: req.user, body: '<h1>Catraca</h1><p>Ingressos para eventos pequenos.</p>' }));
-  });
+  app.use(storefrontRouter);
 
   app.use((req, res) => {
     res.status(404).send(page({ title: 'Não encontrado', user: req.user, body: '<h1>Página não encontrada</h1>' }));
