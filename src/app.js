@@ -5,6 +5,7 @@ import { sessionMiddleware } from './auth/session.js';
 import { authRouter } from './auth/routes.js';
 import { organizerEventsRouter } from './events/routes.js';
 import './checkin/routes.js';
+import './cancellation/section.js';
 import { partnerRouter } from './partner/routes.js';
 import { storefrontRouter } from './storefront/routes.js';
 import { page } from './web/layout.js';
