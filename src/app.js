@@ -3,6 +3,7 @@ import './gateway/worker.js';
 import { sessionMiddleware } from './auth/session.js';
 import { authRouter } from './auth/routes.js';
 import { organizerEventsRouter } from './events/routes.js';
+import './checkin/routes.js';
 import { page } from './web/layout.js';
 
 export function createApp() {
