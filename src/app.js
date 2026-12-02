@@ -3,6 +3,7 @@ import './gateway/worker.js';
 import { sessionMiddleware } from './auth/session.js';
 import { authRouter } from './auth/routes.js';
 import { organizerEventsRouter } from './events/routes.js';
+import { partnerRouter } from './partner/routes.js';
 import { page } from './web/layout.js';
 
 export function createApp() {
@@ -10,6 +11,8 @@ export function createApp() {
   app.disable('x-powered-by');
 
   app.get('/health', (req, res) => res.json({ ok: true }));
+
+  app.use('/api/partner', partnerRouter);
 
   app.use(express.urlencoded({ extended: false }));
   app.use(sessionMiddleware);
