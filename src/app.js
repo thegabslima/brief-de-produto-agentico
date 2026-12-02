@@ -4,6 +4,9 @@ import './dashboard/section.js';
 import { sessionMiddleware } from './auth/session.js';
 import { authRouter } from './auth/routes.js';
 import { organizerEventsRouter } from './events/routes.js';
+import './checkin/routes.js';
+import { partnerRouter } from './partner/routes.js';
+import { storefrontRouter } from './storefront/routes.js';
 import { page } from './web/layout.js';
 
 export function createApp() {
@@ -12,15 +15,14 @@ export function createApp() {
 
   app.get('/health', (req, res) => res.json({ ok: true }));
 
+  app.use('/api/partner', partnerRouter);
+
   app.use(express.urlencoded({ extended: false }));
   app.use(sessionMiddleware);
 
   app.use(authRouter);
   app.use(organizerEventsRouter);
-
-  app.get('/', (req, res) => {
-    res.send(page({ title: 'Catraca', user: req.user, body: '<h1>Catraca</h1><p>Ingressos para eventos pequenos.</p>' }));
-  });
+  app.use(storefrontRouter);
 
   app.use((req, res) => {
     res.status(404).send(page({ title: 'Não encontrado', user: req.user, body: '<h1>Página não encontrada</h1>' }));
