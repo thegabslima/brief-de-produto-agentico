@@ -1,15 +1,15 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-02T01:31:00-03:00",
+  "updatedAt": "2026-12-02T10:35:00-03:00",
   "prd": "docs/prd.md",
   "features": [
     { "id": "F01", "name": "Fundação, harness e contas", "wave": 1, "status": "completed", "branch": "main", "latestEvaluation": "docs/features/F01-fundacao/evaluations/eval-01.md" },
     { "id": "F02", "name": "Eventos do organizador e inventário", "wave": 2, "status": "completed", "branch": "feat/F02-eventos", "latestEvaluation": "docs/features/F02-eventos/evaluations/eval-01.md" },
     { "id": "F03", "name": "Motor de vendas e gateway simulado", "wave": 3, "status": "completed", "branch": "feat/F03-vendas", "latestEvaluation": "docs/features/F03-vendas/evaluations/eval-01.md" },
-    { "id": "F04", "name": "Vitrine e Meus ingressos", "wave": 4, "status": "in_progress", "branch": "feat/F04-vitrine", "latestEvaluation": null },
-    { "id": "F05", "name": "API de parceiros", "wave": 4, "status": "in_progress", "branch": "feat/F05-api-parceiros", "latestEvaluation": null },
-    { "id": "F06", "name": "Check-in", "wave": 4, "status": "in_progress", "branch": "feat/F06-checkin", "latestEvaluation": null },
-    { "id": "F07", "name": "Painel do evento", "wave": 4, "status": "in_progress", "branch": "feat/F07-painel", "latestEvaluation": null },
-    { "id": "F08", "name": "Cancelamento de evento", "wave": 5, "status": "pending", "branch": null, "latestEvaluation": null }
+    { "id": "F04", "name": "Vitrine e Meus ingressos", "wave": 4, "status": "completed", "branch": "feat/F04-vitrine", "pr": "https://github.com/thegabslima/brief-de-produto-agentico/pull/1", "latestEvaluation": "docs/features/F04-vitrine/evaluations/eval-01.md" },
+    { "id": "F05", "name": "API de parceiros", "wave": 4, "status": "completed", "branch": "feat/F05-api-parceiros", "pr": "https://github.com/thegabslima/brief-de-produto-agentico/pull/2", "latestEvaluation": "docs/features/F05-api-parceiros/evaluations/eval-01.md" },
+    { "id": "F06", "name": "Check-in", "wave": 4, "status": "completed", "branch": "feat/F06-checkin", "pr": "https://github.com/thegabslima/brief-de-produto-agentico/pull/3", "latestEvaluation": "docs/features/F06-checkin/evaluations/eval-01.md" },
+    { "id": "F07", "name": "Painel do evento", "wave": 4, "status": "completed", "branch": "feat/F07-painel", "pr": "https://github.com/thegabslima/brief-de-produto-agentico/pull/4", "latestEvaluation": "docs/features/F07-painel/evaluations/eval-01.md" },
+    { "id": "F08", "name": "Cancelamento de evento", "wave": 5, "status": "completed", "branch": "feat/F08-cancelamento", "latestEvaluation": "docs/features/F08-cancelamento/evaluations/eval-01.md" }
   ]
 }
